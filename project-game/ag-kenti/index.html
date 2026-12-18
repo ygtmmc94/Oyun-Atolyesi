@@ -1,0 +1,112 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Ağ Kenti · Serbest Düşüş</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none}
+body{margin:0;background:#c6d4cf;color:#0c1420;font:800 14px Arial,Helvetica,sans-serif;overflow:hidden;--ink:#0b111d;--paper:#fff8e1;--gold:#ffcf35}
+canvas{display:block;width:100vw;height:100dvh}
+main{position:fixed;inset:0;pointer-events:none;border:solid 5px var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+header,footer,#score,#menu,#notice,#speed,#supply,#grip,#seek,#lift{position:absolute}
+header,.intro #speed,.intro #score,.intro #supply,.intro #notice,.intro #lift,.dead #notice,.dead #lift,.dead #grip,.dead #speed,.dead #supply,.dead #score,.dead #seek{display:none}
+.intro header{display:block;left:6%;top:10%;width:min(44vw,65vh);transform:rotate(-10deg) skew(-10deg)}
+#brand{display:block;width:100%;overflow:visible;filter:drop-shadow(3px 5px 0 #080f19)}
+#brand text{font:1000 136px 'Arial Black',Arial;letter-spacing:-6px;stroke:#090d16;stroke-width:7;paint-order:stroke fill;fill:#fffae5}
+#brand .deep{fill:#d82c28;stroke-width:10}
+header em,#issue,#hint,#grip,#lift,#seek,#score,#supply,button,.dead h1{border:3px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+#issue{display:inline-block;position:absolute;left:2%;top:5%;font:900 italic clamp(10px,1.2vw,17px) Arial;transform:rotate(-2deg);padding:6px 11px;background:var(--gold)}
+header em{font:1000 italic clamp(13px,1.55vw,25px) Arial;letter-spacing:.055em;padding:5px 16px;position:absolute;right:2%;bottom:-7%;transform:rotate(2deg);background:#d72d29;color:white}
+#score,#supply{top:5%;padding:8px 15px;transform:skew(-7deg)}
+#score{right:4%;text-align:right;font-size:17px}
+#score b{font-size:26px;color:#bd1f22}
+small,#supply,#grip,#seek,#lift{display:block;font:900 italic 11px Arial;letter-spacing:1px}
+#supply{left:4%}
+#supply strong{margin-left:16px;font-size:16px;letter-spacing:0}
+#cells{display:flex;gap:3px;margin-top:6px}#cells i{height:8px;background:#acb6b6;flex:1;border:1px solid #121a25}#cells .full{background:#16916d}
+#supply.low strong,.urgent{color:#c51c23}
+#menu,footer,#notice,#grip,#seek,#lift{left:50%;transform:translateX(-50%);text-align:center}
+#menu{bottom:23%;width:max-content;max-width:92%}
+.intro #menu{left:7%;transform:none;bottom:19%;text-align:left}
+button{cursor:pointer;pointer-events:auto;color:#10131a;background:var(--gold);font:1000 italic 18px Arial;padding:14px 28px;transform:skew(-8deg);transition:.13s}
+button:hover{background:#fff7d9;transform:skew(-8deg) translate(2px,2px);box-shadow:2px 2px #10131a}
+#start:after{content:' ➜';margin-left:22px}
+#hint{font:700 italic clamp(13px,1.17vw,19px)/1.34 Arial;margin:0 0 18px;padding:10px 16px;transform:rotate(-1deg)}
+footer{bottom:4%;white-space:nowrap;font:700 italic clamp(11px,1vw,15px) Arial;padding:11px 18px;background:var(--ink);color:white}
+kbd{font:900 italic .98em Arial;margin:0 6px;color:var(--gold)}
+#notice{top:8%;font:1000 italic 18px Arial;color:#ffdf46;-webkit-text-stroke:4px #09111b;paint-order:stroke fill;width:48%;text-shadow:2px 3px #09111b}
+#speed{bottom:14%;left:4%;font:1000 italic 32px Arial;color:white;-webkit-text-stroke:5px #0b111d;paint-order:stroke fill}
+#speed small{background:var(--ink);color:white;-webkit-text-stroke:0;padding:4px 8px}
+#grip,#seek,#lift{bottom:13%;padding:9px 14px}
+#grip,#lift{width:225px}#grip.urgent{color:#ba1425}
+#remaining{margin-left:16px}
+#bar,#power{height:4px;display:block;margin-top:7px;background:currentColor;transform-origin:left}
+#lift.ready{background:var(--gold);font-size:14px;transform:translateX(-50%) rotate(-3deg)}
+#cut{position:fixed;inset:0;background:#fff8e1;opacity:0;pointer-events:none}
+h1{display:none}
+.dead canvas{filter:grayscale(1) contrast(1.5)}
+.dead main{background:repeating-conic-gradient(from 5deg at center,#8b0c1333 0 4deg,transparent 4deg 10deg),#2708128c}
+.dead #menu{top:50%;bottom:auto;transform:translate(-50%,-50%)}
+.dead h1{display:block;font:1000 italic clamp(36px,8vw,100px)/1 Arial;background:#dc2d28;color:#fff8e3;padding:10px 30px;transform:rotate(-6deg);-webkit-text-stroke:5px #0b111d;paint-order:stroke fill;text-shadow:4px 5px #0a1019;margin:0 0 26px}
+.dead #hint{width:max-content;margin:0 auto 23px}
+.touch,[hidden],.intro .touch,.dead .touch,.dead footer{display:none!important}
+@media(pointer:coarse),(max-width:910px){footer{display:none}.touch{display:flex!important;position:absolute;bottom:4%;width:100%;justify-content:space-evenly}.touch button{padding:10px 8px;opacity:.95;font-size:13px}#speed{bottom:15%;font-size:20px}#menu{bottom:23%}#score,#supply{padding:7px;font-size:10px}#score b,#supply strong{font-size:14px}#notice{top:20%;font-size:14px;width:90%}#lift,#grip{bottom:14%;width:166px}}
+@media(max-aspect-ratio:101/100){.intro header{top:4%;left:6%;width:min(65vw,40vh)}.intro #menu{bottom:5%;text-align:center;left:50%;transform:translateX(-50%)}#hint{margin-bottom:10px}button{padding:10px 16px}header em{font-size:12px}}
+@media(max-height:560px){.intro #menu{bottom:7%}.intro header{top:5%;width:min(40vw,53vh)}.intro #hint{display:none}button{padding:11px 18px}header em{font-size:11px}}
+@media(min-aspect-ratio:102/100) and (min-width:911px){.intro footer{left:7%;transform:rotate(-1deg);bottom:5%;width:44%;white-space:normal;line-height:2;text-align:left;padding:6px 12px}.intro #menu{bottom:20%}}
+@media(max-aspect-ratio:101/100){.intro #menu{bottom:4%}.intro #hint{font-size:12px;padding:6px 10px}.intro header{width:min(58vw,34vh)}}
+@media(max-width:670px){#speed{bottom:25%;font-size:19px}#lift,#grip,#seek{font-size:10px;padding:7px 10px}#notice{font-size:15px}}
+@media(max-height:530px){#lift,#grip,#seek{bottom:22%;padding:5px 8px}#speed{bottom:22%}}
+
+#free,#home{background:#fff7df;font-size:14px;padding:14px 17px;margin-left:9px}
+#free:after,#home:after{display:none}
+body:not(.intro) #free,#home,.paused .touch,.won .touch,.won footer,.won #speed,.won #lift,.won #race,.won #notice,.won #supply,.won #score,.intro #race,.dead #race,.intro #hurt,.dead #hurt{display:none!important}
+.paused #home,.dead #home,.won #home{display:inline-block!important}
+.won #menu{top:32%}.won h1{display:block;font:1000 italic clamp(40px,8vw,100px) Arial;transform:rotate(-5deg);margin:0 0 12px;color:#ffda48;-webkit-text-stroke:6px #0a1422;paint-order:stroke fill}
+#race{position:absolute;top:3%;left:50%;transform:translateX(-50%);padding:7px 13px;background:#101921;color:#ffda56;font:900 italic 13px Arial;white-space:nowrap}
+#notice{top:10%}#wings{display:block;font:bold italic 10px Arial;margin-top:6px;letter-spacing:.6px}
+#hurt{position:fixed;inset:0;box-shadow:inset 0 0 100px #e20018;opacity:0;pointer-events:none}
+@media(max-width:910px){#notice{top:19%}#race{top:1%;font-size:11px;padding:4px 8px}#score,#supply{top:6%}.touch button{padding:10px 6px;font-size:12px}.intro #start,.intro #free,#home{font-size:13px;padding:11px 12px}#start:after{margin-left:10px}#wings{font-size:9px}}
+@media(max-height:540px){#race{top:2%}#notice{top:14%}}
+@media(min-aspect-ratio:102/100) and (min-width:911px){.intro #menu{bottom:20%}.intro header{width:min(42vw,60vh);top:8%}}
+#channelHint{position:absolute;right:4%;top:20%;font:900 italic 13px Arial;padding:5px 9px;background:#0c1b24;color:#8cfcff;border-left:4px solid #25dcee;transform:skew(-6deg)}
+kbd{white-space:nowrap}
+@media(max-width:910px){#channelHint{top:26%;font-size:11px}#notice{top:19%}.intro #menu{max-width:97%}}
+@media(max-height:560px){#channelHint{top:36%}.intro #menu{bottom:7%}#score,#supply{top:5%}}
+@media(max-width:440px){.touch button{font-size:11px;padding:10px 5px}#menu button{padding:10px;font-size:12px}#hint{font-size:12px}}
+#danger{position:absolute;top:17%;left:50%;transform:translateX(-50%) rotate(-3deg);background:#cf192b;border:3px solid #10111b;box-shadow:3px 3px #10111b;color:white;padding:7px 13px;font:900 italic 15px Arial;white-space:nowrap}
+#danger.boost{background:#22f4ff;color:#071827}
+@media(max-width:910px){#danger{top:27%;font-size:12px}}
+@media(max-height:500px){#danger{top:24%}}
+
+/* Keep entry actions above the scene and clear of the controls on small windows. */
+canvas{position:fixed;inset:0;z-index:0}
+main{z-index:1}
+#cut{z-index:10}
+#menu{z-index:5;pointer-events:auto}
+.intro #menu{left:7%;bottom:110px;transform:none;width:min(440px,86%);max-width:86%;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.intro #hint{flex-basis:100%;margin:0}
+.intro #menu button{margin:0;min-height:48px;transform:none}
+.intro #start{flex:1 1 190px;font-size:18px}
+.intro #free{flex:1 1 140px}
+button:focus-visible{outline:4px solid #22eaff;outline-offset:4px}
+.intro footer{bottom:16px;max-height:78px;overflow:auto}
+@media(pointer:coarse),(max-width:910px){
+ .intro #menu{left:7%;bottom:max(24px,env(safe-area-inset-bottom));max-width:86%}
+}
+@media(max-height:560px){
+ .intro #hint{display:none}
+ .intro #menu{bottom:24px}
+ .intro footer{display:none}
+}
+</style>
+<body class=intro><main>
+<header><div id=issue>SAYI 01</div>
+<svg id=brand viewBox="0 0 455 298" role="img" aria-label="Ağ Kenti">
+<g transform="translate(110 0)"><text class="deep" x="-4" y="157" textLength="267" lengthAdjust="spacingAndGlyphs">AĞ</text><text y="147" textLength="267" lengthAdjust="spacingAndGlyphs">AĞ</text></g>
+<text class="deep" x="-5" y="279" textLength="453" lengthAdjust="spacingAndGlyphs">KENTİ</text><text y="266" textLength="453" lengthAdjust="spacingAndGlyphs">KENTİ</text>
+</svg><em>SERBEST DÜŞÜŞ!</em></header>
+<div id=danger hidden></div><div id=hurt></div><div id=race hidden></div><div id=lift hidden><span id=cue></span><i id=power></i></div>
+<div id=score><small id=stat>İSABET</small><b id=hits>00</b> <span id=goal>/ 10</span><small id=tally></small></div><div id=channelHint hidden></div>
+<div id=supply>AĞ TOPU<strong id=stock></strong><div id=cells></div><span id=wings></span></div>
+<div id=grip hidden>DUVARDA <b id=remaining></b><i id=bar></i></div><div id=seek hidden>DUVARA YAKLAŞ</div>
+<div id=notice></div><div id=speed></div><div id=menu><h1 id=result>ÖLDÜN!</h1><p id=hint>Boşluk ile sallan, Shift ile süzül.<br>F ile dronları vur. Yere düşersen ölürsün!</p><button id=start>OYUNA BAŞLA</button><button id=free>SERBEST GEZ</button><button id=home>MENÜ</button></div>
+<footer><kbd>Boşluk</kbd>Sallan　<kbd>Shift</kbd>Süzül　<kbd>Ctrl</kbd>Tutun　<kbd>A D</kbd>Dön　<kbd>W S</kbd>Hız / fren　<kbd>F / Tık</kbd>Atış　<kbd>P</kbd>Duraklat　<kbd>R</kbd>Yeni tur</footer>
+<div class=touch><button data-k=KeyA>◀</button><button data-k=KeyD>▶</button><button data-k=Space>Sallan</button><button data-k=ShiftLeft>Süzül</button><button data-k=ControlLeft>Tutun</button><button data-k=KeyF>Atış</button><button data-k=KeyP>Ⅱ</button></div></main><div id=cut></div>
+<script src=three.min.js></script><script src=game.js></script></html>

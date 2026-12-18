@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #efd5a4;
+  color: #39271e;
+  --ink: #3e2b21;
+  --paper: #fae7bc;
+  --line: #a78158;
+  --muted: #735438;
+  --amber: #a0432c;
+  --mint: #226b5e;
+}
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  align-items: center;
+  background-color: #efd5a4;
+  background-image: radial-gradient(#60412e22 .5px, transparent .9px),
+    radial-gradient(ellipse at 49% -24%, #fff2c7, transparent 74%);
+  background-size: 5px 4px, auto;
+}
+main { width: min(1490px, 100%); margin: auto; padding: 18px clamp(12px, 2.6vw, 36px); }
+.top, .brand, .actions, .player, .map-frame > div, footer {
+  display: flex;
+  align-items: center;
+}
+.top { justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.brand { gap: 13px; flex: none; }
+.mark {
+  position: relative;
+  flex: none;
+  height: 48px; width: 48px;
+  border: 2px solid var(--ink); border-radius: 46% 50% 47% 49%;
+  background: #ecb65d;
+  box-shadow: 2px 2px var(--ink), inset 0 0 0 3px #f8e2a6;
+  transform: rotate(-7deg);
+}
+.mark i {
+  position: absolute; top: 14px; left: 8px; width: 15px; height: 15px;
+  border: 2px solid var(--ink); border-radius: 50%; background: #e78658;
+}
+.mark i + i { left: 20px; top: 16px; background: #7fbda6; }
+.brand p, .index, .map-frame strong, .finish p {
+  margin: 0; color: var(--muted);
+  font: 800 10px/1.2 ui-monospace, monospace;
+  letter-spacing: .12em;
+}
+h1 {
+  margin: 0;
+  font: 900 clamp(34px, 4.5vw, 51px)/.95 Georgia, serif;
+  letter-spacing: -.07em;
+  text-shadow: 1.5px 1.5px #ffedbd;
+}
+.actions { gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+.level-select { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 700; }
+button, select {
+  background: #f7dfaa; border: 2px solid var(--ink); border-radius: 10px 8px 9px 7px;
+  padding: 6px 9px; color: var(--ink); font: 750 11px system-ui, sans-serif; box-shadow: 1px 2px var(--ink);
+  cursor: pointer;
+}
+select { max-width: min(33vw, 185px); }
+button:hover, select:hover { background: #ffd18b; }
+button[aria-pressed="true"] { background: #a6d0aa; }
+button:active { translate: 1px 2px; box-shadow: none; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+kbd {
+  display: inline-grid; align-items: center; min-width: 18px; min-height: 19px;
+  text-align: center; padding: 1px 3px; background: #fff1ca; color: var(--ink);
+  border: 1px solid #a1835d; border-bottom-width: 2px; border-radius: 4px;
+  font: 800 10px ui-monospace, monospace;
+}
+.stage {
+  position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 1440 / 650;
+  border: 3px solid var(--ink); border-radius: 16px 13px 15px 13px;
+  background: linear-gradient(#f8ddb21a, #f8ddb22c), url("assets/gelgit-panayiri.jpg") center 57% / cover #8eae9a;
+  box-shadow: 0 0 0 3px #f9e6b5, 4px 6px 0 3px #a16c4a;
+}
+.stage::after {
+  content: "";
+  position: absolute; z-index: 2; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 62%, #6b46312e 100%);
+  pointer-events: none;
+}
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#labels { z-index: 1; }
+.mission {
+  position: absolute; z-index: 3; top: 13px; left: 50%; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 3px; min-width: 230px; max-width: 66%;
+  background: #fce8ba; border: 2px solid var(--ink); border-radius: 13px 11px 10px 8px;
+  box-shadow: 2px 3px #714c36a1;
+  padding: 6px 15px; text-align: center; pointer-events: none;
+}
+.mission strong { font: 800 20px/1.06 Georgia, serif; letter-spacing: -.036em; }
+#objective { color: #65462d; font-size: 11px; font-weight: 700; }
+#cross { pointer-events: auto; background: #9edbb8; margin: 2px; padding: 3px 10px; }
+.finish {
+  position: absolute; z-index: 4; inset: 0; display: grid; align-content: center; justify-items: center;
+  gap: 13px; background: #f8e6bfec; text-align: center;
+}
+.finish[hidden] { display: none; }
+.finish h2 { margin: 0; font: 900 clamp(24px, 4.3vw, 58px)/1.05 Georgia, serif; letter-spacing: -.065em; }
+#next { background: #abcfad; }
+#next:hover { background: #c5e4b8; }
+.below { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(225px, 1fr); gap: 10px; margin-top: 15px; }
+.pad-controls { display: grid; gap: 5px; }
+.player, .map-frame { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.player { gap: 7px 12px; flex-wrap: wrap; padding: 6px 8px; }
+.player strong { font: 800 16px Georgia, serif; min-width: 70px; color: var(--accent); }
+.player span { color: #6d5036; font-size: 10px; white-space: nowrap; }
+.amber { --accent: var(--amber); }
+.mint { --accent: var(--mint); }
+.map-frame { min-width: 0; padding: 4px 7px 0; }
+.map-frame > div { justify-content: space-between; gap: 6px; padding-left: 3px; }
+.map-frame button, footer button { padding: 3px 5px; }
+.map-frame canvas { display: block; width: 100%; height: 42px; }
+footer { justify-content: space-between; gap: 8px; margin-top: 9px; color: var(--muted); font-size: 11px; font-weight: 650; }
+footer button { flex: none; }
+@media (max-width: 730px) {
+  .mission { top: 6px; min-width: 154px; padding: 4px 6px; }
+  .mission strong { font-size: 13px; }
+  .mission .index, #objective { font-size: 8px; }
+  .below { grid-template-columns: 1fr; }
+  .top { gap: 7px; }
+  .mark { display: none; }
+  .actions { gap: 4px; }
+  .actions button { padding: 4px; }
+  .stage { min-height: 198px; }
+}
+#guide:not([hidden]) {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  position: absolute; z-index: 3; bottom: 12px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 97%; background: var(--ink); color: var(--paper);
+  padding: 8px 12px; border-radius: 10px; font-size: clamp(10px, 1vw, 15px);
+}
+#pressed { min-width: 64px; text-align: center; color: var(--ink); }
+#guide button { flex: none; padding: 4px 6px; }

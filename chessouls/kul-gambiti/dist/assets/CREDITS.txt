@@ -1,0 +1,9 @@
+Gothic chess piece sprites — ImageGen
+Six transparent ash-stone chess figures based on the user’s reference.
+
+Weapon Slash - Effect — Cethiel — CC0 1.0
+https://opengameart.org/content/weapon-slash-effect
+Classic effect 1, packed into a six-frame horizontal sprite sheet.
+
+Gameplay inspiration: Pawned Souls by Mika
+https://devmika.itch.io/pawned-souls

@@ -1,0 +1,76 @@
+/* Only defense uses the vertical board and its direct placement controls. */
+.defense-column-bar { display:none; }
+.defense-playing #towerPanel { position:static; display:block; box-sizing:border-box; height:158px; padding:8px 20px; margin:0; border:0; border-bottom:1px solid #688c84; border-radius:0; background:linear-gradient(110deg,#203f48,#23354d); }
+#towerPanel .defense-summary { display:flex; align-items:center; gap:15px; min-height:26px; font-size:13px; color:#cfdbd1; }
+.defense-summary #essenceText { margin:0; color:#ffe3a2; font-size:24px; font-weight:850; }
+#defenseWave { margin-left:auto; color:#e6ecdf; font-size:13px; }
+#defenseIncome { color:#b4d9b5; font-size:12px; }
+#towerPanel #defenseDeck { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin:5px 0; max-width:900px; }
+#towerPanel #defenseDeck button { display:grid; grid-template-columns:50px 1fr; grid-template-rows:1fr 1fr 1fr; align-items:center; min-height:74px; padding:4px 8px; border:1px solid #7c9c8e; border-radius:10px; background:#33584e; color:#f6f1df; text-align:left; }
+#defenseDeck svg { width:48px; height:52px; grid-row:1/4; filter:drop-shadow(0 3px 3px #1119); }
+#defenseDeck strong { font-size:15px; font-weight:800; }
+#towerPanel #defenseDeck small { color:#ffe1a2; font-size:13px; }
+#defenseDeck .deck-status { font-size:11px; color:#c1d5ca; }
+#towerPanel #defenseDeck button.selected { outline:2px solid #ffe0a1; border-color:#ffe0a1; background:#526a4b; }
+#towerPanel #defenseDeck button.unaffordable { background:#293e4e; color:#a9bac5; }
+#towerPanel .defense-tools { display:flex; align-items:center; gap:8px; }
+#defenseHint { flex:1; color:#fff0c5; font-size:13px; }
+#towerPanel .defense-tools button { min-height:30px; padding:4px 10px; font-size:12px; color:#cbd6d3; background:#203542; border-color:#647b7b; }
+#towerPanel .defense-tools button[aria-pressed="true"] { border-color:#ffc6a7; color:#ffc6a7; }
+.defense-playing .game-layout { height:calc(100dvh - 228px); }
+.defense-playing .battlefield { background:#203f48; }
+.defense-playing .battlefield:before { display:none; }
+.defense-playing .battlehud { top:8px; left:5%; right:5%; font-size:12px; }
+.defense-playing .targetchip { display:none; }
+.defense-playing #hearts { color:#f1d49f; letter-spacing:0; }
+.defense-playing #combatText { top:auto; bottom:70px; font-size:16px; }
+.defense-playing .defense-column-bar { display:block; position:absolute; bottom:4px; left:5%; right:5%; }
+.defense-selection { display:flex; justify-content:space-between; font-size:12px; color:#adf1f0; padding:2px 1px 5px; }
+#defenseTarget { color:#ffe2a5; }
+#defenseColumns { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
+#defenseColumns button { min-height:34px; border:1px solid #7c9997; border-radius:8px; background:#284954; color:#b7d6d3; font:800 17px system-ui; }
+#defenseColumns button.selected { color:#102b35; background:#a7edf0; border-color:#d5ffff; box-shadow:0 0 12px #7df0ef36; }
+.defense-playing .draw-instruction { min-height:45px; }
+.defense-playing .padguide small { display:none; }
+@media(max-width:1000px) and (min-width:701px) {
+ .defense-playing .game-layout { grid-template-columns:minmax(0,1fr) 300px; }
+ #towerPanel #defenseDeck strong { font-size:13px; }
+ #defenseDeck .deck-status { font-size:10px; }
+}
+@media(max-width:700px) {
+ .defense-playing #towerPanel { height:153px; padding:5px 9px; }
+ #towerPanel .defense-summary { min-height:27px; gap:9px; }
+ .defense-summary #essenceText { font-size:22px; }
+ #defenseIncome { font-size:11px; }
+ #defenseWave { font-size:11px; }
+ #towerPanel #defenseDeck { gap:5px; margin:5px 0; }
+ #towerPanel #defenseDeck button { display:flex; flex-direction:column; justify-content:center; min-height:78px; padding:3px 1px 5px; text-align:center; gap:0; }
+ #defenseDeck svg { width:36px; height:34px; }
+ #towerPanel #defenseDeck strong { font-size:12px; line-height:17px; }
+ #towerPanel #defenseDeck small { font-size:12px; line-height:16px; }
+ #defenseDeck .deck-status { display:none; }
+ #towerPanel #defenseDeck button.unaffordable svg { opacity:.5; }
+ #towerPanel .defense-tools { gap:5px; }
+ #defenseHint { font-size:11px; line-height:14px; }
+ #towerPanel .defense-tools button { min-height:27px; padding:3px 7px; font-size:10px; }
+ .defense-playing .game-layout { height:calc(100dvh - 206px); grid-template-columns:1fr; grid-template-rows:minmax(190px,1fr) 228px; }
+ .defense-playing .drawpanel { grid-template-rows:18px 23px minmax(65px,1fr) 22px 37px; gap:3px 8px; padding-top:7px; }
+ .defense-playing .draw-instruction { min-height:0; }
+ .defense-playing .draw-instruction small { font-size:11px; max-width:67%; }
+ .defense-playing #recognizedBadge { font-size:9px; max-width:33%; }
+ .defense-playing .battlehud { font-size:11px; }
+ .defense-playing .padguide span { font-size:64px; line-height:1; }
+ .defense-playing .playtop strong { font-size:10px; }
+ .defense-playing #hearts { font-size:12px; }
+ .defense-playing .rune-shortcuts button { min-height:34px; }
+ .defense-selection { font-size:11px; }
+}
+@media(max-width:700px) and (max-height:740px) {
+ .defense-playing #towerPanel { height:140px; }
+ #towerPanel #defenseDeck button { min-height:66px; }
+ #defenseDeck svg { height:28px; }
+ .defense-playing .game-layout { height:calc(100dvh - 193px); grid-template-rows:minmax(185px,1fr) 184px; }
+ .defense-playing .drawpanel { grid-template-rows:16px 23px minmax(49px,1fr) 20px 32px; gap:2px 7px; padding-top:5px; }
+ .defense-playing .padguide span { font-size:48px; }
+ .defense-playing .rune-shortcuts button { min-height:30px; }
+}

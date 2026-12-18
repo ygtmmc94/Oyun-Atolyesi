@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101217">
+<meta name="description" content="ChesSouls, satranç taşlarının hamleleriyle savaştığın gerçek zamanlı bir arena oyunu.">
+<title>ChesSouls — Sekiz Karelik Lanet</title>
+<link rel="stylesheet" href="style.css?v=menu-yazi">
+<script defer src="game.js?v=gotik-mahzen"></script>
+</head>
+<body>
+<div class="site">
+<header class="mast">
+  <div class="mark"><span class="sigil">♟</span><div><strong>ChesSouls</strong><small>SEKİZ KARELİK LANET</small></div></div>
+  <div class="headActions"><button id="sound" aria-pressed="false">♪ <span>Ses kapalı</span></button><button id="guide" aria-label="Oyun rehberi">? <span>Rehber</span></button></div>
+</header>
+<main>
+  <div class="prelude"><span><i></i> KIZIL TAHT · GERÇEK ZAMANLI ARENA</span><span id="runMode">KÜL AVLUSU · 8 DÜELLO</span></div>
+  <section class="arena" id="arena" aria-label="Oyun alanı">
+    <canvas id="field" aria-label="Sekize sekiz satranç arenası"></canvas>
+    <div class="topHud" id="topHud" hidden>
+      <div class="player"><div class="meta"><b id="heroName">♟ Piyon</b><small id="p0info"></small></div>
+        <div class="bar" aria-label="Can"><b id="p0hp"></b></div>
+        <div class="bar stam" aria-label="Dayanıklılık"><b id="p0st"></b></div>
+        <div class="bar attack" aria-label="Saldırı bekleme süresi"><b id="attackFill"></b></div><small id="attackInfo"></small>
+        <div class="bar forge" aria-label="Kılıç gücü"><b id="forgeFill"></b></div><small id="forgeInfo"></small><small id="stanceInfo"></small>
+      </div>
+      <div class="round"><small id="roundNum"></small><span id="timer">00:00</span></div>
+      <div class="arenaActions"><span id="emberCount">◆ 0 Köz</span><button id="pause" class="pause" aria-label="Duraklat">Ⅱ</button></div>
+    </div>
+    <aside id="trainingPanel" hidden aria-label="Uygulamalı eğitim">
+      <strong id="trainingTitle"></strong><p id="trainingInstruction"></p>
+      <div><button id="retryLesson">Adımı yenile</button><button id="exitLesson">Ana menü</button></div>
+    </aside>
+    <div class="event" id="event"></div>
+    <div class="boss" id="boss" hidden><div><strong id="bossName"></strong><small id="bossHp"></small></div><div class="bossTrack"><b id="bossFill"></b></div><small id="bossMove"></small></div>
+    <div class="screen" id="screen">
+      <div class="sheet" id="sheet">
+        <div class="homeMenu">
+          <div class="menuTitle">
+            <h1>Ches<em>Souls</em></h1>
+            <p class="menuSubtitle">Sekiz Karelik Lanet</p>
+          </div>
+          <div class="modeMenu">
+            <button class="modeButton primary" id="solo"><span class="modeIcon" aria-hidden="true">♟</span><span><strong>Gerçek zamanlı düello</strong><small>Sekiz düelloluk sefer</small></span></button>
+            <button class="modeButton" id="battleRoom"><span class="modeIcon" aria-hidden="true">♞</span><span><strong>Beşli Eleme</strong><small>Son ayakta kalan kazanır</small></span></button>
+            <button class="modeButton" id="turnRoom"><span class="modeIcon" aria-hidden="true">♜</span><span><strong>Hamle Odası</strong><small>Sıra tabanlı dövüş</small></span></button>
+            <button class="modeButton" id="tutorial"><span class="modeIcon" aria-hidden="true">✦</span><span><strong>Uygulamalı eğitim</strong><small>Kontrolleri dene</small></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="touch" id="touch" aria-label="Dokunmatik kontroller" hidden>
+    <div><button data-act="left" aria-label="Sola git">←</button><button data-act="up" aria-label="Yukarı git">↑</button><button data-act="down" aria-label="Aşağı git">↓</button><button data-act="right" aria-label="Sağa git">→</button><button id="dodgeTouch" data-act="dodge">Kaç</button></div>
+    <div><button data-act="attack">Saldır</button><button id="shoveTouch" data-act="shove" hidden>İt</button><button data-act="guard">Siper</button><button data-act="heal">İksir</button></div>
+  </section>
+  <p id="battleRules" hidden></p><p id="roomRules" hidden>Hamle Odası · Bir hamle yap, ardından rakip oynar. E ile it. Yeşil işaret itişin hedefini, kırmızı kare rakibin vuruş menzilini gösterir.</p>
+  <section class="controls" aria-label="Klavye kısayolları">
+    <div><kbd>Tıkla</kbd> <span id="moveLabel">Yaklaş</span></div><div><kbd>WASD</kbd> Hareket</div>
+    <div><kbd>Boşluk</kbd> <span id="attackLabel">Saldır / savuştur</span></div>
+    <div><kbd>Shift</kbd> Kalkan / blok</div>
+    <div id="shoveKey" hidden><kbd>E</kbd> İt</div><div id="dodgeKey"><kbd>C</kbd> Kaç</div>
+    <div><kbd>H</kbd> İksir</div>
+  </section>
+  <footer><span>♜ &nbsp; ChesSouls</span><span>Bir satranç × soulslike düellosu <i>·</i> <button id="credits">Kaynaklar</button></span></footer>
+</main>
+</div>
+<div class="sr-only" id="announce" aria-live="polite"></div>
+</body>
+</html>

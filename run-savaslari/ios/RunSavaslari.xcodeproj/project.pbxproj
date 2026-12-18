@@ -1,0 +1,393 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		535159AB00C91EAC71BBDE04 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9A140EE35F4DBD24A1C3E839 /* Assets.xcassets */; };
+		5A24E4374B2D3B2D06B00BAC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCBD293475655FE2C052D0B /* SceneDelegate.swift */; };
+		7D7AD6F4CEF3C28C14B5518A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CBA481A5A3790651D83E1934 /* Assets.xcassets */; };
+		7F388F80AA1152CCB858988B /* Game in Resources */ = {isa = PBXBuildFile; fileRef = 79916FA18929F730167288EF /* Game */; };
+		8363CA5655AD8898664F80B0 /* Game in Resources */ = {isa = PBXBuildFile; fileRef = 5D61D658935B6D8776A8B303 /* Game */; };
+		837C71E8576F58EE72D4939F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0B06F9C0565CDA389D3855 /* AppDelegate.swift */; };
+		90C2DB8DD9A420DCDC01893C /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70182216635AF3D8A21E2DDB /* GameViewController.swift */; };
+		A7572B10FC12E636B7CD94E3 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCBD293475655FE2C052D0B /* SceneDelegate.swift */; };
+		B6B25A5DC76ADF2C03AA4A8D /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70182216635AF3D8A21E2DDB /* GameViewController.swift */; };
+		C0C0E16A30253A9E1859F2E3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0B06F9C0565CDA389D3855 /* AppDelegate.swift */; };
+		D55E49DA5B56C0006ED077E6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 53929A590CDBDD345846CF3F /* PrivacyInfo.xcprivacy */; };
+		ECA90F2BC3F264A5E2CD213A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 53929A590CDBDD345846CF3F /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		16693E872FEE8BBF2B406A9D /* MatematikKosusu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MatematikKosusu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D0B06F9C0565CDA389D3855 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		4DCBD293475655FE2C052D0B /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		53929A590CDBDD345846CF3F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5D61D658935B6D8776A8B303 /* Game */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Game; sourceTree = "<group>"; };
+		70182216635AF3D8A21E2DDB /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
+		79916FA18929F730167288EF /* Game */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Game; sourceTree = "<group>"; };
+		9A140EE35F4DBD24A1C3E839 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AF86833E7432A8AC724B6DF9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CBA481A5A3790651D83E1934 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DA2BE04C6FC9CDD2CEB3E3A9 /* RunSavaslari.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RunSavaslari.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		230169A07B260C9336731474 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CE312BCAF57F47C1A2E9D466 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		535D8DB281158EEA3FF5DC42 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DA2BE04C6FC9CDD2CEB3E3A9 /* RunSavaslari.app */,
+				16693E872FEE8BBF2B406A9D /* MatematikKosusu.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		75485292152A3703ABC191D0 /* Magic */ = {
+			isa = PBXGroup;
+			children = (
+				5D61D658935B6D8776A8B303 /* Game */,
+				9A140EE35F4DBD24A1C3E839 /* Assets.xcassets */,
+			);
+			path = Magic;
+			sourceTree = "<group>";
+		};
+		BFC885F74D952A54DFEF61AD /* Kids */ = {
+			isa = PBXGroup;
+			children = (
+				79916FA18929F730167288EF /* Game */,
+				CBA481A5A3790651D83E1934 /* Assets.xcassets */,
+			);
+			path = Kids;
+			sourceTree = "<group>";
+		};
+		C7D818249D9E771D15538E29 = {
+			isa = PBXGroup;
+			children = (
+				D6FD077F75649F4CDE883BF2 /* Shared */,
+				75485292152A3703ABC191D0 /* Magic */,
+				BFC885F74D952A54DFEF61AD /* Kids */,
+				535D8DB281158EEA3FF5DC42 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D6FD077F75649F4CDE883BF2 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				2D0B06F9C0565CDA389D3855 /* AppDelegate.swift */,
+				4DCBD293475655FE2C052D0B /* SceneDelegate.swift */,
+				70182216635AF3D8A21E2DDB /* GameViewController.swift */,
+				AF86833E7432A8AC724B6DF9 /* Info.plist */,
+				53929A590CDBDD345846CF3F /* PrivacyInfo.xcprivacy */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		44DE8B8825DCA40C2D0B21A8 /* MatematikKosusu */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 505CE1F0D3505B8EDAA7CE28 /* Build configuration list for PBXNativeTarget "MatematikKosusu" */;
+			buildPhases = (
+				FCEC8219ABA00E45EA77CF52 /* Sources */,
+				230169A07B260C9336731474 /* Frameworks */,
+				7D378BF56C18A0CE7C6B2C1C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MatematikKosusu;
+			productName = MatematikKosusu;
+			productReference = 16693E872FEE8BBF2B406A9D /* MatematikKosusu.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D21FB8630D4808CA63106042 /* RunSavaslari */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D9DB98CF92CF43694102238 /* Build configuration list for PBXNativeTarget "RunSavaslari" */;
+			buildPhases = (
+				0DB75560C293423479B68FDB /* Sources */,
+				CE312BCAF57F47C1A2E9D466 /* Frameworks */,
+				E362674198F6A2E8D9E49162 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RunSavaslari;
+			productName = RunSavaslari;
+			productReference = DA2BE04C6FC9CDD2CEB3E3A9 /* RunSavaslari.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		03F76502277D902236C7599A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 10AC4A874F9F8EB1A26974D7 /* Build configuration list for PBXProject "RunSavaslari" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				tr,
+				en,
+				Base,
+			);
+			mainGroup = C7D818249D9E771D15538E29;
+			productRefGroup = 535D8DB281158EEA3FF5DC42 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D21FB8630D4808CA63106042 /* RunSavaslari */,
+				44DE8B8825DCA40C2D0B21A8 /* MatematikKosusu */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7D378BF56C18A0CE7C6B2C1C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7F388F80AA1152CCB858988B /* Game in Resources */,
+				7D7AD6F4CEF3C28C14B5518A /* Assets.xcassets in Resources */,
+				D55E49DA5B56C0006ED077E6 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E362674198F6A2E8D9E49162 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8363CA5655AD8898664F80B0 /* Game in Resources */,
+				535159AB00C91EAC71BBDE04 /* Assets.xcassets in Resources */,
+				ECA90F2BC3F264A5E2CD213A /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0DB75560C293423479B68FDB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0C0E16A30253A9E1859F2E3 /* AppDelegate.swift in Sources */,
+				5A24E4374B2D3B2D06B00BAC /* SceneDelegate.swift in Sources */,
+				90C2DB8DD9A420DCDC01893C /* GameViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FCEC8219ABA00E45EA77CF52 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				837C71E8576F58EE72D4939F /* AppDelegate.swift in Sources */,
+				A7572B10FC12E636B7CD94E3 /* SceneDelegate.swift in Sources */,
+				B6B25A5DC76ADF2C03AA4A8D /* GameViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		18D663CED5B8D11016815D92 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Rün Savaşları";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 102;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Shared/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.9.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yigitmmc.runsavaslari;
+				PRODUCT_NAME = RunSavaslari;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1E2E091D3842F4C0B95A0660 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3A1F826B0337BFF1261E0D27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Matematik Koşusu";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 102;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Shared/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.9.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yigitmmc.runsavaslari.matematik;
+				PRODUCT_NAME = MatematikKosusu;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5542F7B9CCAF8046C320D497 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		72BC510668E2A684592A3EC1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Rün Savaşları";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 102;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Shared/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.9.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yigitmmc.runsavaslari;
+				PRODUCT_NAME = RunSavaslari;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DCCA33A0515128DF3DE5D688 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Matematik Koşusu";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 102;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Shared/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.9.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yigitmmc.runsavaslari.matematik;
+				PRODUCT_NAME = MatematikKosusu;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D9DB98CF92CF43694102238 /* Build configuration list for PBXNativeTarget "RunSavaslari" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				72BC510668E2A684592A3EC1 /* Debug */,
+				18D663CED5B8D11016815D92 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10AC4A874F9F8EB1A26974D7 /* Build configuration list for PBXProject "RunSavaslari" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E2E091D3842F4C0B95A0660 /* Debug */,
+				5542F7B9CCAF8046C320D497 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		505CE1F0D3505B8EDAA7CE28 /* Build configuration list for PBXNativeTarget "MatematikKosusu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DCCA33A0515128DF3DE5D688 /* Debug */,
+				3A1F826B0337BFF1261E0D27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 03F76502277D902236C7599A /* Project object */;
+}

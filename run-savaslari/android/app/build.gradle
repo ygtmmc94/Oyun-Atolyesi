@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' }
+def quote = { value -> '"' + value.toString().replace('\\', '\\\\').replace('"', '\\"') + '"' }
+android {
+    namespace 'com.yigitmmc.runsavaslari'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'com.yigitmmc.runsavaslari'
+        minSdk 23
+        targetSdk 36
+        versionCode 96
+        versionName '0.9.6'
+        buildConfigField 'String', 'REWARDED_UNIT_ID', quote(providers.gradleProperty('rewardedUnitId').getOrElse(''))
+        buildConfigField 'String', 'PURCHASE_VERIFIER_URL', quote(providers.gradleProperty('purchaseVerifierUrl').getOrElse(''))
+        manifestPlaceholders = [admobAppId: providers.gradleProperty('admobAppId').getOrElse('ca-app-pub-3940256099942544~3347511713')]
+    }
+    flavorDimensions += 'audience'
+    productFlavors {
+        magic {
+            dimension 'audience'
+            minSdk 24
+            resValue 'string', 'app_name', 'Rün Savaşları'
+        }
+        kids {
+            dimension 'audience'
+            applicationIdSuffix '.matematik'
+            resValue 'string', 'app_name', 'Matematik Koşusu'
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.debug'; debuggable true }
+        release { minifyEnabled false }
+    }
+    buildFeatures { buildConfig true; resValues true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    magicImplementation 'com.google.android.gms:play-services-ads:25.5.0'
+    magicImplementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    magicImplementation 'com.android.billingclient:billing:9.1.0'
+}
+// No real ad IDs, billing verifier, signing keys or account setup are supplied.
+// Debug uses official test ads; release is deliberately fail-closed for commerce.

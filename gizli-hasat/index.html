@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5efde">
+<title>Gizli Hasat</title>
+<style>
+:root{color-scheme:light;--ink:#293726;--muted:#5a654e;--cream:#fff9ea;--green:#31593c;--edge:#ded2b5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -15%,#fff8e7 10%,transparent 65%),#f2ead7;color:var(--ink);font:500 15px/1.45 system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #224fbb;outline-offset:2px;z-index:1}
+button:disabled{cursor:default}
+main{width:min(100%,640px);margin:auto;padding:24px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:15px;background:#31593c;border:1px solid #24462f;box-shadow:0 3px 0 #22422a;color:#f9e0a1}
+.mark svg{width:32px;height:32px}
+.eyebrow{color:#59674c;font-weight:800;font-size:10px;letter-spacing:.19em}
+h1{margin:0;font:700 clamp(34px,7vw,48px)/1 Georgia,serif;letter-spacing:-.055em}
+.help{width:44px;height:44px;border:1px solid var(--edge);border-radius:50%;background:var(--cream);font-weight:900;font-size:19px}
+.intro{margin:14px 0 18px;color:var(--muted);font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border:1px solid var(--edge);border-radius:15px;background:#e9dfc7;margin-bottom:13px}
+.levels button{padding:9px 3px;min-height:44px;border:0;border-radius:10px;background:transparent;font-size:12px;font-weight:760;white-space:nowrap}
+.levels [aria-pressed=true]{background:var(--green);color:#fff8e6;box-shadow:0 2px 3px #453c2736}
+.lesson{margin-bottom:12px;padding:10px 12px;border:1px solid #cdbb8a;border-radius:13px;background:#fff5d9}
+.lesson-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lesson-bar button{min-height:44px;padding:4px 10px;border:1px solid #cdbb8a;border-radius:9px;background:var(--cream);font-size:12px;font-weight:750}
+.lesson p{margin:4px 0 2px;font-weight:720}
+.workbench{padding:12px;border:1px solid #a88354;border-radius:19px;background:repeating-linear-gradient(3deg,#ffffff13 0px,#ffffff13 1px,transparent 2px,transparent 17px),linear-gradient(123deg,#dfbb86,#cd9d66 64%,#e4bc87);box-shadow:0 4px 0 #a87a4e,0 10px 25px #7f5b3427}
+.rail{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#422e1f;padding:0 3px 8px;font-weight:850;text-transform:uppercase;font-size:10px;letter-spacing:.12em}
+.rail strong{font-size:12px;letter-spacing:.02em}
+.tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:300px;margin:0 auto 12px}
+.slot,.lane{border:1px solid #9f764b;border-radius:9px;background:#a77950;box-shadow:inset 0 2px 4px #57341d66;padding:3px}
+.slot{min-height:44px;height:52px;display:grid;place-items:center}
+.slot:disabled{opacity:.45}
+.empty-sign{color:#fff1ce;font-weight:800;font-size:16px}
+.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;align-items:stretch;padding:6px;border-radius:12px;background:#b08356;box-shadow:inset 0 2px 5px #613d285d}
+.lane{position:relative;min-width:0;display:flex;flex-direction:column-reverse;gap:3px;align-items:stretch;justify-content:flex-start;isolation:isolate;padding:2px 2px 20px;background:linear-gradient(90deg,#90653e,#a87d52 18%,#a87d52 82%,#8c633e);border-color:#8e623c;min-height:calc(var(--rows) * var(--tile-height) + 20px + (var(--rows) - 1) * 3px + 4px)}
+.lane:disabled{opacity:1}
+.lane::after{content:attr(data-label);position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;color:#fff3d7}
+.lane.done{background:linear-gradient(90deg,#648360,#829d73,#648360);border-color:#4d6a49}
+.lane.done::after{content:'✓';color:#fffbe9}
+.lane:empty::before{content:'+';position:absolute;inset:0;display:grid;place-items:center;color:#fff0ce;font-weight:800}
+.selected{outline:2px solid #fff8d5;outline-offset:1px;background-color:#63482d}
+.target{outline:2px dashed #fff3b3;outline-offset:0;z-index:1}
+.guided{outline:3px solid #ffe27a;outline-offset:1px;box-shadow:0 0 0 5px #5b401e;z-index:2}
+.guided:focus-visible{outline:3px solid #ffe27a;box-shadow:0 0 0 5px #224fbb}
+.tile{width:100%;height:var(--tile-height);flex:none;min-width:0;display:grid;place-items:center;border-radius:6px;border:1px solid #bdaa87;background:linear-gradient(#fffdf1,#f4e6c9);box-shadow:inset 0 -3px #c6a77977,0 1px 2px #5b3e3352}
+.slot .tile{height:100%}
+.tile svg{width:min(89%,39px);height:min(91%,39px);overflow:visible}
+.tile.secret{background:repeating-linear-gradient(135deg,#fff5dc 0px,#fff5dc 4px,#ecdfbf 4px,#ecdfbf 5px);color:#655945;font:bold clamp(15px,4vw,26px)/1 Georgia,serif}
+.lane:not(.done) .tile:last-child{border-color:#816044}
+.lane.done .tile{background:linear-gradient(#fbffe9,#e0ebc6);border-color:#a4af7d}
+.just-moved .tile:last-child,.slot.just-moved .tile{animation:land .2s ease-out}
+@keyframes land{from{transform:translateY(-5px) scale(.92);filter:brightness(1.17)}to{transform:none}}
+.stats{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px;font-size:12px;font-weight:740;color:var(--muted)}
+.stats strong{color:var(--ink)}
+progress{appearance:none;width:100%;height:6px;border:0;border-radius:99px;margin:8px 0 0;background:#dfd5bc;display:block;overflow:hidden}
+progress::-webkit-progress-bar{background:#dfd5bc}
+progress::-webkit-progress-value{background:#58784b;border-radius:99px}
+progress::-moz-progress-bar{background:#58784b;border-radius:99px}
+.hint{min-height:43px;margin:9px 0 3px;color:var(--ink);font-size:13px;display:flex;align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button,.dialog-button{min-height:44px;padding:8px 13px;border:1px solid var(--edge);border-radius:11px;background:var(--cream);font-weight:750;font-size:13px}
+.actions button:disabled{opacity:.55}
+.actions .next,.dialog-button{margin-left:auto;background:var(--green);border-color:var(--green);color:white}
+dialog{border:1px solid var(--edge);border-radius:19px;padding:22px;width:min(370px,calc(100% - 32px));background:var(--cream);color:var(--ink);box-shadow:0 10px 50px #292b2955}
+dialog::backdrop{background:#25271c9c}
+dialog h2{font:700 27px Georgia,serif;margin:0 0 10px}
+dialog ol{padding-left:22px;margin-bottom:20px}
+dialog li+li{margin-top:8px}
+dialog form{display:flex}
+@media(max-width:450px){
+main{padding-top:15px}.intro{margin:10px 0 12px}.workbench{padding:8px}.board{padding:4px;gap:3px}.lane{padding-inline:1px;border-radius:6px}.tile{border-radius:4px}.slot{height:45px}.tray{margin-bottom:8px}.stats{margin-top:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19h24l-3.5 11h-17zM11 19l4-9m10 9-4-9m-7 12 1 5m7-5-1 5"/><path d="M18 13c-3-2-4-6-2-9 3 2 4 5 2 9Zm2 1c1-4 4-6 8-5-1 4-4 6-8 5Z" fill="#bacc92"/></svg></div>
+      <div><div class="eyebrow">BAHÇE BULMACASI</div><h1>Gizli Hasat</h1></div>
+    </div>
+    <button class="help" id="help" aria-label="Nasıl oynanır?" title="Nasıl oynanır?">?</button>
+  </header>
+  <p class="intro">Taşları türlerine göre ayır, soru işaretlerinin altını aç.</p>
+  <nav class="levels" id="levels" aria-label="Bölüm seçimi"></nav>
+  <section class="lesson" id="lesson" aria-label="Etkileşimli öğretici" hidden>
+    <div class="lesson-bar">
+      <strong class="eyebrow" id="lessonStep"></strong>
+      <button id="skipLesson">Öğreticiyi geç</button>
+    </div>
+    <p id="lessonText" aria-live="polite"></p>
+  </section>
+  <section class="workbench" aria-label="Oyun tahtası">
+    <div class="rail"><span>Bekletme tepsisi</span><strong id="bufferCount"></strong></div>
+    <div class="tray" id="tray" aria-label="Bekletme yuvaları"></div>
+    <div class="board" id="board" aria-label="Taş sütunları"></div>
+  </section>
+  <div class="stats"><span id="harvest"></span><span id="moves"></span></div>
+  <progress id="progress" aria-label="Tamamlanan sütunlar"></progress>
+  <p class="hint" id="message" role="status"></p>
+  <div class="actions">
+    <button id="undo">↶ Geri al</button>
+    <button id="reset">↻ Yeniden başlat</button>
+    <button id="openLesson">Öğretici</button>
+    <button id="next" class="next" hidden>Sonraki bölüm →</button>
+  </div>
+</main>
+<dialog id="rules">
+  <h2>Nasıl oynanır?</h2>
+  <ol>
+    <li>Bir sütunun en üstündeki taşı seç.</li>
+    <li>Taşı boş bir sütuna, üstünde aynı türden taş bulunan ve yeri olan bir sütuna ya da boş bir bekletme yuvasına taşı.</li>
+    <li>Üste çıkan soru işaretli taş kendiliğinden açılır. Tepsideki taşları yeniden sütunlara taşıyabilirsin.</li>
+    <li>Bir sütun aynı türden taşlarla dolduğunda kilitlenir. Bütün türleri tamamlayınca bölümü bitirirsin.</li>
+  </ol>
+  <form method="dialog"><button class="dialog-button">Oynamaya dön</button></form>
+</dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="berry" viewBox="0 0 48 48"><g stroke="#29314e" stroke-width="2.4" stroke-linejoin="round"><circle cx="24" cy="25" r="17" fill="#6382d9"/><path d="M31 11l2 5 5 1-4 4 1 5-5-3-4 2v-5l-4-3 6-1z" fill="#425fa9"/><path d="M12 25c0-5 4-10 8-11" fill="none" stroke="#adbcfb" stroke-linecap="round"/></g></symbol>
+  <symbol id="peach" viewBox="0 0 48 48"><g stroke="#874432" stroke-width="2.2" stroke-linejoin="round"><path d="M23 14c3-8 9-9 15-8-1 6-6 10-15 10Z" fill="#8fb76c"/><path d="M23 14C10 3 2 20 8 32c4 7 13 10 16 12 5-3 14-7 17-16 4-11-6-24-18-14Z" fill="#ffab87"/><path d="M23 15c-3 9-2 19 1 28" stroke="#db775c" fill="none"/><path d="M11 23c0-3 1-5 4-7" stroke="#ffdfc7" fill="none" stroke-linecap="round"/></g></symbol>
+  <symbol id="pumpkin" viewBox="0 0 48 48"><g stroke="#754829" stroke-width="2.1" stroke-linejoin="round"><path d="M23 15c0-6 1-9 7-10l2 3c-4 1-5 3-5 7" fill="#7ba166"/><ellipse cx="15" cy="27" rx="11" ry="13" fill="#ef8f40"/><ellipse cx="33" cy="27" rx="11" ry="13" fill="#ef8f40"/><ellipse cx="24" cy="27" rx="11" ry="15" fill="#ffb44f"/><path d="M19 21c1-3 2-5 4-6" fill="none" stroke="#ffdc9b" stroke-linecap="round"/></g></symbol>
+  <symbol id="cabbage" viewBox="0 0 48 48"><g stroke="#42683f" stroke-width="2.1" stroke-linejoin="round"><path d="M25 5c5-3 10 1 11 6 5-1 9 3 8 8 4 4 2 10-2 12 0 6-5 10-10 9-5 5-11 5-15 2-7 1-12-4-12-10-5-3-6-9-2-13 0-6 4-9 9-9 3-6 9-7 13-5Z" fill="#95bf77"/><path d="M25 10c4-2 8 1 9 6 5 0 7 4 5 8 2 4 0 9-5 10-3 5-7 5-11 3-5 2-10-1-10-6-5-2-6-7-3-10-1-4 3-8 8-7 1-4 4-5 7-4Z" fill="#b8d79c"/><path d="M24 36c-3-8-3-16 0-22m0 14 9-7m-11 3-7-4" fill="none" stroke="#6e9f5e" stroke-linecap="round"/></g></symbol>
+  <symbol id="tomato" viewBox="0 0 48 48"><g stroke="#873c2a" stroke-width="2.2" stroke-linejoin="round"><path d="M24 13C11 8 4 17 5 27c1 10 11 15 19 15s18-5 19-15c1-10-6-19-19-14Z" fill="#e96c52"/><path d="M23 14l-8-5 7 1 2-5 3 6 8-1-5 5 3 4-9-3-7 4 2-5z" fill="#8db762" stroke="#4c663a"/><path d="M12 24c0-3 3-5 5-6" fill="none" stroke="#ffb797" stroke-linecap="round"/></g></symbol>
+  <symbol id="broccoli" viewBox="0 0 48 48"><g stroke="#4d6635" stroke-width="2.2" stroke-linejoin="round"><path d="M20 20c1 9 0 14-4 21 5 2 11 3 16-1-4-8-4-12-2-20Z" fill="#bcce72"/><path d="M18 11c0-7 11-9 14-2 6-3 12 2 11 8 6 7-2 15-8 11-3 5-10 5-13 1-6 3-11 2-13-3-8-1-8-13-1-15 2-3 7-4 10 0Z" fill="#76a85e"/><path d="M9 18c1-3 4-4 7-3m10-3c2-2 4-1 5 1" fill="none" stroke="#b8d791" stroke-linecap="round"/></g></symbol>
+  <symbol id="bee" viewBox="0 0 48 48"><g stroke="#624427" stroke-width="2.3" stroke-linejoin="round"><path d="M23 21C9 22 4 14 8 9c4-4 13 1 15 12Zm0 0c-6-8-2-16 3-15 5 1 6 9-3 15Z" fill="#eff8e9"/><ellipse cx="22" cy="28" rx="15" ry="10" transform="rotate(-25 22 28)" fill="#f8c961"/><path d="M15 21c-2 5 1 12 6 17l5-2c-5-4-8-10-8-17Z" fill="#795233" stroke="none"/><circle cx="34" cy="22" r="8" fill="#ffd87d"/><circle cx="37" cy="20" r="1.4" fill="#4b3528" stroke="none"/><path d="M37 15l3-4m-9 3-1-4" fill="none" stroke-linecap="round"/></g></symbol>
+  <symbol id="cow" viewBox="0 0 48 48"><g stroke="#705441" stroke-width="2.1" stroke-linejoin="round"><path d="M13 19C5 19 3 13 5 11c3-2 8 0 11 4m19 4c8 0 10-6 8-8-3-2-8 0-11 4" fill="#b88968"/><path d="M12 16c-3-6-1-10 2-12 2 5 4 7 6 9m8 0c3-3 4-5 6-9 4 4 4 7 2 12" fill="#f3c88f"/><path d="M24 11C8 11 7 26 10 32c4 8 24 8 28 0 3-8-1-21-14-21Z" fill="#fff4dc"/><path d="M14 14c6-4 11 0 10 4-1 5-6 8-13 7 0-5 1-8 3-11Z" fill="#9b6e50" stroke="none"/><ellipse cx="24" cy="33" rx="15" ry="9" fill="#f5a995"/><path d="M19 33h.1m9.9 0h.1M17 23h.1m13.9 0h.1" stroke-width="3.6" stroke-linecap="round"/></g></symbol>
+</defs>
+</svg>
+<script>
+'use strict';
+
+const products = [
+  ['berry','Yaban mersini'], ['peach','Şeftali'], ['pumpkin','Balkabağı'], ['cabbage','Lahana'],
+  ['tomato','Domates'], ['broccoli','Brokoli'], ['bee','Arı'], ['cow','İnek'],
+];
+
+// Each column is stored from bottom to top.
+const levels = [
+  {name:'İlk Hasat', capacity:4, buffer:5, types:4, visible:2,
+   columns:[[0,0,2],[1,2],[],[3,3,1,2],[1,3,0],[0,3,1,2]]},
+  {name:'Pazar Yeri', capacity:5, buffer:4, types:6, visible:2,
+   columns:[[0,0,0,5,3],[],[2,2,2,2,5],[3,1],[4,4,4,1,3],[5,5,3,1],[4,0,1,3],[4,0,5,2,1]]},
+  {name:'Gizli Bahçe', capacity:7, buffer:3, types:8, visible:2,
+   columns:[[0,0,0,0,0,0,1],[1,1,1,6,7],[2,2,2,2,5,6,7],[3,3,3,3,3,2,1],[4,4,4,4,4,4,5],[5,5,5,5,7],[6,6,6,7],[7],[4,3,1,6,1,7],[5,2,0,3,6,7,2]]},
+];
+
+const tutorial = {
+  capacity:3, buffer:1, types:3, visible:1,
+  columns:[[0,0,2],[1,1,0],[2,2,1],[]],
+};
+const columnAt = index => ({area:'col', index});
+const traySlot = {area:'tray', index:0};
+const lessonMoves = [
+  {from:columnAt(0), to:traySlot,
+   pick:'1. sütunun en üstündeki balkabağını seç.',
+   place:'Balkabağını üstteki boş bekletme yuvasına koy.'},
+  {from:columnAt(1), to:columnAt(0),
+   pick:'1. sütunda gizli bir yaban mersini açıldı. 2. sütundaki yaban mersinini seç.',
+   place:'Yaban mersinini 1. sütundaki aynı taşın üstüne koy.'},
+  {from:columnAt(2), to:columnAt(1),
+   pick:'1. sütun tamamlandı! Şimdi 3. sütundaki şeftaliyi seç.',
+   place:'Şeftaliyi 2. sütundaki şeftalinin üstüne koy.'},
+  {from:traySlot, to:columnAt(3),
+   pick:'Üstteki bekletme yuvasından balkabağını geri al.',
+   place:'Balkabağını boş olan 4. sütuna koy.'},
+  {from:columnAt(3), to:columnAt(2),
+   pick:'4. sütundaki balkabağını seç.',
+   place:'Balkabağını 3. sütundaki balkabaklarının üstüne koy ve hasadı tamamla.'},
+];
+const lessonKey = 'gizli-hasat-ogretici';
+
+const ui = Object.fromEntries(
+  ['levels','board','tray','bufferCount','harvest','moves','progress','message','undo','reset','next','help','rules',
+   'lesson','lessonStep','lessonText','skipLesson','openLesson']
+    .map(id => [id, document.getElementById(id)]),
+);
+const idle = 'Üstteki bir taşı seç. Aynı türe ya da boş bir yuvaya taşı.';
+let levelIndex = 0;
+let level, columns, buffer, history, selected, moved, message;
+let savedGame = null;
+
+function start(index) {
+  levelIndex = index;
+  level = index === -1 ? tutorial : levels[index];
+  columns = level.columns.map(column => column.map((type, i) => ({
+    type, visible: i >= column.length - level.visible,
+  })));
+  buffer = Array(level.buffer).fill(null);
+  history = [];
+  selected = null;
+  moved = null;
+  message = level === tutorial ? 'Bir sütuna dokunduğunda yalnızca en üstteki taşı seçersin.' : idle;
+  render();
+}
+
+function openLesson() {
+  savedGame = {levelIndex, level, columns, buffer, history, selected, moved, message};
+  start(-1);
+  ui.board.children[0].focus();
+}
+
+function leaveLesson() {
+  try {
+    localStorage.setItem(lessonKey, 'seen');
+  } catch {
+    // The tutorial also works when file storage is unavailable.
+  }
+  if (savedGame) {
+    ({levelIndex, level, columns, buffer, history, selected, moved, message} = savedGame);
+    savedGame = null;
+    render();
+  } else {
+    start(0);
+  }
+  ui.board.querySelector('button:not(:disabled)')?.focus();
+}
+
+function currentLessonMove() {
+  return level === tutorial ? lessonMoves[history.length] : undefined;
+}
+
+function complete(column) {
+  return column.length === level.capacity && column.every(tile => tile.type === column[0].type);
+}
+
+function getTile(location) {
+  return location.area === 'col' ? columns[location.index].at(-1) : buffer[location.index];
+}
+
+function canLift(location) {
+  return Boolean(getTile(location)) && (location.area === 'tray' || !complete(columns[location.index]));
+}
+
+function canPlace(source, destination) {
+  if (!source || same(source, destination) || !canLift(source)) return false;
+  if (destination.area === 'tray') return source.area === 'col' && !buffer[destination.index];
+  const column = columns[destination.index];
+  return column.length < level.capacity && (!column.length || getTile(source).type === column.at(-1).type);
+}
+
+function same(a, b) {
+  return a && b && a.area === b.area && a.index === b.index;
+}
+
+function select(location) {
+  const lessonMove = currentLessonMove();
+  if (lessonMove && !same(selected ? lessonMove.to : lessonMove.from, location)) {
+    ui.message.textContent = 'Sarı çerçeveyle işaretlenen yere dokun.';
+    return;
+  }
+  moved = null;
+  if (same(selected, location)) {
+    selected = null;
+    message = idle;
+  } else if (canPlace(selected, location)) {
+    transfer(selected, location);
+  } else if (canLift(location)) {
+    selected = location;
+    message = products[getTile(location).type][1] + ' seçildi. Çerçeveli bir hedefe dokun.';
+  } else if (selected) {
+    message = 'Bu hedef dolu veya taşın türü uymuyor.';
+  }
+  const nextMove = currentLessonMove();
+  render(nextMove ? (selected ? nextMove.to : nextMove.from) : location);
+}
+
+function transfer(source, destination) {
+  history.push({
+    columns: columns.map(column => column.map(tile => ({...tile}))),
+    buffer: buffer.map(tile => tile && {...tile}),
+  });
+  const tile = getTile(source);
+  let revealed = false;
+  if (source.area === 'col') {
+    const column = columns[source.index];
+    column.pop();
+    const top = column.at(-1);
+    if (top && !top.visible) {
+      top.visible = true;
+      revealed = true;
+    }
+  } else {
+    buffer[source.index] = null;
+  }
+  let finishedColumn = false;
+  if (destination.area === 'col') {
+    const column = columns[destination.index];
+    column.push(tile);
+    finishedColumn = complete(column);
+    if (finishedColumn) {
+      for (const tile of column) tile.visible = true;
+    }
+  } else {
+    buffer[destination.index] = tile;
+  }
+  selected = null;
+  moved = destination;
+  if (columns.filter(complete).length === level.types) {
+    if (level === tutorial) message = 'Bütün sütunları tamamladın!';
+    else message = levelIndex === levels.length - 1 ? 'Bütün bahçeleri tamamladın!' : 'Hasat tamam! Sıradaki bölüm hazır.';
+  } else if (finishedColumn) {
+    message = products[tile.type][1] + ' sütunu tamamlandı!';
+  } else {
+    message = revealed ? 'Yeni bir taş açıldı.' : idle;
+  }
+}
+
+function tileMarkup(tile) {
+  if (!tile.visible) return '<span class="tile secret" aria-hidden="true">?</span>';
+  const [icon] = products[tile.type];
+  return '<span class="tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#' + icon + '"/></svg></span>';
+}
+
+function makeButton(location, base, label, contents, disabled) {
+  const lessonMove = currentLessonMove();
+  const guided = lessonMove && same(selected ? lessonMove.to : lessonMove.from, location);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = base;
+  button.dataset.area = location.area;
+  button.dataset.index = location.index;
+  button.setAttribute('aria-label', guided ? label + ', sıradaki adım' : label);
+  button.setAttribute('aria-pressed', Boolean(same(selected, location)));
+  button.classList.toggle('selected', Boolean(same(selected, location)));
+  button.classList.toggle('target', level !== tutorial && canPlace(selected, location));
+  button.classList.toggle('guided', Boolean(guided));
+  button.classList.toggle('just-moved', Boolean(same(moved, location)));
+  button.disabled = disabled;
+  button.innerHTML = contents;
+  button.addEventListener('click', () => select(location));
+  return button;
+}
+
+function render(focusLocation) {
+  const done = columns.filter(complete).length;
+  const won = done === level.types;
+  const teaching = level === tutorial;
+  const lessonMove = currentLessonMove();
+  ui.levels.hidden = teaching;
+  ui.lesson.hidden = !teaching;
+  ui.openLesson.hidden = teaching;
+  if (teaching) {
+    ui.lessonStep.textContent = won ? 'ÖĞRETİCİ TAMAMLANDI' : 'ÖĞRETİCİ · HAMLE ' + (history.length + 1) + ' / ' + lessonMoves.length;
+    ui.lessonText.textContent = lessonMove ? (selected ? lessonMove.place : lessonMove.pick) : 'Aynı türleri bir araya getirdin. Şimdi sıra sende!';
+    ui.skipLesson.hidden = won;
+  }
+  ui.levels.replaceChildren(...levels.map((stage, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = (index + 1) + ' · ' + stage.name;
+    button.setAttribute('aria-pressed', index === levelIndex);
+    button.addEventListener('click', () => {
+      if (index !== levelIndex) {
+        start(index);
+        ui.levels.children[index].focus();
+      }
+    });
+    return button;
+  }));
+  ui.board.style.setProperty('--cols', columns.length);
+  ui.board.style.setProperty('--rows', level.capacity);
+  ui.board.style.setProperty('--tile-height', levelIndex === 2 ? 'clamp(26px, 8vw, 43px)' : 'clamp(32px, 9vw, 47px)');
+  ui.board.replaceChildren(...columns.map((column, index) => {
+    const isDone = complete(column);
+    const top = column.at(-1);
+    const name = top ? products[top.type][1] : 'boş';
+    const label = (index + 1) + '. sütun, ' + name + ', ' + column.length + ' taş' + (isDone ? ', tamamlandı' : '');
+    const button = makeButton({area:'col', index}, isDone ? 'lane done' : 'lane',
+      label, column.map(tileMarkup).join(''), isDone || won);
+    button.dataset.label = index + 1;
+    return button;
+  }));
+  ui.tray.replaceChildren(...Array.from({length:5}, (_, index) => {
+    const tile = buffer[index];
+    const disabled = index >= buffer.length;
+    const name = tile ? products[tile.type][1] : disabled ? 'kapalı' : 'boş';
+    return makeButton({area:'tray', index}, 'slot', (index + 1) + '. bekletme yuvası, ' + name,
+      tile ? tileMarkup(tile) : '<span class="empty-sign" aria-hidden="true">' + (disabled ? '–' : '+') + '</span>',
+      disabled || won);
+  }));
+  ui.bufferCount.textContent = buffer.filter(Boolean).length + ' / ' + buffer.length;
+  ui.harvest.innerHTML = 'Hasat <strong>' + done + ' / ' + level.types + '</strong>';
+  ui.moves.innerHTML = 'Hamle <strong>' + history.length + '</strong>';
+  ui.progress.max = level.types;
+  ui.progress.value = done;
+  ui.message.textContent = message;
+  ui.undo.disabled = !history.length;
+  ui.next.hidden = !won || levelIndex === levels.length - 1;
+  ui.next.textContent = teaching ? (savedGame ? 'Oyuna dön →' : 'İlk bölüme geç →') : 'Sonraki bölüm →';
+  if (focusLocation) {
+    const focusButton = document.querySelector('[data-area="' + focusLocation.area + '"][data-index="' + focusLocation.index + '"]');
+    if (!focusButton.disabled) focusButton.focus({preventScroll:true});
+    else if (won && !ui.next.hidden) ui.next.focus({preventScroll:true});
+    else if (!won) ui.board.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+    else ui.reset.focus({preventScroll:true});
+  }
+}
+
+ui.undo.addEventListener('click', () => {
+  const previous = history.pop();
+  if (!previous) return;
+  ({columns, buffer} = previous);
+  selected = moved = null;
+  message = 'Son hamle geri alındı.';
+  render();
+  if (ui.undo.disabled) ui.reset.focus({preventScroll:true});
+});
+ui.reset.addEventListener('click', () => start(levelIndex));
+ui.next.addEventListener('click', () => {
+  if (level === tutorial) {
+    leaveLesson();
+    return;
+  }
+  start(levelIndex + 1);
+  ui.levels.children[levelIndex].focus();
+});
+ui.help.addEventListener('click', () => ui.rules.showModal());
+ui.openLesson.addEventListener('click', openLesson);
+ui.skipLesson.addEventListener('click', leaveLesson);
+
+let seenLesson = false;
+try {
+  seenLesson = localStorage.getItem(lessonKey) === 'seen';
+} catch {
+  // Local file storage can be disabled.
+}
+start(seenLesson ? 0 : -1);
+</script>
+</body>
+</html>
